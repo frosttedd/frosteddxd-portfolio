@@ -1,48 +1,51 @@
-# FrosteddXD Portfolio
 
-A custom-coded, responsive portfolio redesign inspired by the anti-slop design principles in [Hallmark](https://github.com/nutlope/hallmark).
+# Website Functions
 
-## Files
-- `index.html` — semantic page content and metadata
-- `styles.css` — visual system, responsive layout, and motion/accessibility rules
-- `script.js` — accessible mobile navigation and current copyright year
+## 1. Navigation
+- Navigate between the different sections of the portfolio.
+- Access the mobile navigation menu on smaller screens.
+- Close the mobile navigation using the Escape key.
 
-## Preview locally
-Open `index.html` in a browser. For a local server, run:
+## 2. Introduction
+- Introduces FrosteddXD and their background.
+- Provides an overview of Minecraft development and server management experience.
+- Directs visitors to important portfolio sections.
 
-```bash
-python -m http.server 8000
-```
+## 3. Server and Network Experience
+- Displays Minecraft servers and networks previously worked on.
+- Shows the role or position held in each server.
+- Displays the current status of each experience, including active, inactive, closed, and resigned.
+- Provides visitors with an overview of professional experience.
 
-Then visit `http://localhost:8000`.
+## 4. Skills and Experience
+- Showcases technical and professional skills.
+- Displays experience durations for each skill.
+- Includes server setup, plugin configuration, web development, server management, server administration, and moderation.
 
-## Deploy
-This is a static site. It can be deployed to GitHub Pages, Cloudflare Pages, Netlify, or any static hosting provider. Upload the three site files (or the contents of this folder) to the host's publish directory.
+## 5. About and Interests
+- Provides additional information about FrosteddXD.
+- Highlights interests such as technology, programming, art and crafts, and badminton.
 
-## Important content notes
-The content was transcribed from the currently accessible Carrd portfolio. Some older and newer social/contact destinations differed on that page; this build uses the dedicated contact destinations listed in the portfolio footer. The legacy top-of-page X/email links should be verified before launch.
+## 6. Featured Projects
+- Showcases selected projects developed or maintained by FrosteddXD.
+- Provides direct links to featured projects, including the Minecraft Bedrock Edition Chunk Calculator.
 
-Project roles and statuses are preserved from the source page, with the Pinoy Nodes status phrased neutrally as "Former role". The website owner should verify project statuses, role descriptions, and experience durations before publishing.
+## 7. Social and Contact Links
+- Provides access to Discord, X (Twitter), NameMC, BuiltByBit, and SpigotMC profiles.
+- Includes an email contact link.
+- Allows visitors to connect through external platforms.
 
-## Hallmark quality notes
-- Centralized CSS tokens for all colors and fonts.
-- No `transition: all`.
-- No layout-property animation.
-- No invented statistics, testimonials, client logos, or achievements.
-- Visible keyboard focus.
-- Reduced-motion fallback.
-- Mobile navigation has keyboard support and Escape-to-close.
-- `html` and `body` use `overflow-x: clip`.
-- No stock photography or mood-only imagery.
-- Hero headline, summary, and actions fit within a desktop first screen at 1280 × 800 under normal font loading.
+## 8. Responsive Design
+- Adjusts the website layout for desktop, tablet, and mobile devices.
+- Provides mobile-friendly navigation and content layouts.
 
-## Next steps
-1. Verify the project list, role titles, statuses, and durations.
-2. Confirm the preferred email and X profile.
-3. Add a custom domain or deploy to static hosting.
-4. Run Hallmark's `sloplint.mjs` against the final source if the Hallmark skill is installed.
+## 9. Accessibility
+- Supports keyboard navigation.
+- Provides visible focus indicators for interactive elements.
+- Supports reduced-motion preferences.
+- Uses semantic HTML elements for improved accessibility.
 
-
-## Icon library
-
-The interface and social-profile icons use Font Awesome Free 6.7.2 via cdnjs. An internet connection is required for the icon font stylesheet to load. The icons are decorative where adjacent text already names the destination, and are hidden from assistive technology.
+## 10. Visual Interface
+- Uses a blue and navy visual theme.
+- Uses Font Awesome icons for supported interface and social media elements.
+- Maintains a consistent visual identity throughout the portfolio.
