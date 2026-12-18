@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* Fonts: latin subsets, self-hosted (inlined into the single-file build). */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("./assets/fonts/spline-sans-mono-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+ * Design tokens.
+ * Navy #172f4a and ice #a9d5ff carry over from the original portfolio;
+ * the page now sits on a deeper navy so the brand colour can act as a raised surface.
+ */
+@theme {
+  --color-ink-950: #07111d;
+  --color-ink-900: #0a1726;
+  --color-ink-800: #0f2136;
+  --color-navy: #172f4a;
+  --color-navy-600: #214265;
+  --color-fg: #e8eff7;
+  --color-fg-muted: #a3b5c9;
+  --color-fg-dim: #8aa0b8;
+  --color-ice: #a9d5ff;
+  --color-ice-dim: #6d9ccb;
+  --color-line: rgb(169 213 255 / 0.13);
+  --color-line-strong: rgb(169 213 255 / 0.26);
+
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-900);
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ice);
+    color: var(--color-ink-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Accent word: serif italic in ice blue. Used sparingly, only in headlines. */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-ice);
+}
+
+/* Chunk grid motif: a nod to Minecraft's 16×16 chunks and the featured tool. */
+.chunk-scope {
+  --cell: 40px;
+}
+@media (min-width: 48rem) {
+  .chunk-scope {
+    --cell: 56px;
+  }
+}
+.chunk-grid {
+  background-image:
+    linear-gradient(to right, rgb(169 213 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(169 213 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgb(169 213 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(169 213 255 / 0.1) 1px, transparent 1px);
+  background-size:
+    var(--cell) var(--cell),
+    var(--cell) var(--cell),
+    calc(var(--cell) * 4) calc(var(--cell) * 4),
+    calc(var(--cell) * 4) calc(var(--cell) * 4);
+}
+
+/* Motion. Enter: ease-out, short, transform + opacity only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 700ms var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms var(--ease-out-expo),
+    transform 600ms var(--ease-out-expo);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out-expo) 120ms;
+}
+.is-visible .bar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bar {
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
