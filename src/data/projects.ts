@@ -58,6 +58,6 @@ export const PROJECTS: readonly Project[] = [
     name: "Uncharted SMP",
     kind: "server",
     role: "Moderator",
-    status: { label: "Active", tone: "active" },
+    status: { label: "Active · resigned", tone: "former" },
   },
 ];
